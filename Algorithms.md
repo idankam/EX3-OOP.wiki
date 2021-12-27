@@ -56,28 +56,3 @@ From the current intersection, update the distance to every unvisited intersecti
 Continue this process of updating the neighboring intersections with the shortest distances, marking the current intersection as visited, and moving onto a closest unvisited intersection until you have marked the destination as visited. Once you have marked the destination as visited (as is the case with any visited intersection), you have determined the shortest path to it from the starting point and can trace your way back following the arrows in reverse. In the algorithm's implementations, this is usually done (after the algorithm has reached the destination node) by following the nodes' parents from the destination node up to the starting node; that's why we also keep track of each node's parent.
 
 This algorithm makes no attempt of direct "exploration" towards the destination as one might expect. Rather, the sole consideration in determining the next "current" intersection is its distance from the starting point. This algorithm therefore expands outward from the starting point, interactively considering every node that is closer in terms of shortest path distance until it reaches the destination. When understood in this way, it is clear how the algorithm necessarily finds the shortest path. However, it may also reveal one of the algorithm's weaknesses: its relative slowness in some topologies.
-
-pseudo code:
-
-*  1  function Dijkstra(Graph, source):
-*  2
-*  3      create vertex set Q
-*  4
-*  5      for each vertex v in Graph:            
-*  6          dist[v] ← INFINITY                 
-*  7          prev[v] ← UNDEFINED                
-*  8          add v to Q                     
-*  9      dist[source] ← 0                       
-* 10     
-* 11      while Q is not empty:
-* 12          u ← vertex in Q with min dist[u]   
-* 13                                             
-* 14          remove u from Q
-* 15         
-* 16          for each neighbor v of u still in Q:
-* 17              alt ← dist[u] + length(u, v)
-* 18              if alt < dist[v]:              
-* 19                  dist[v] ← alt
-* 20                  prev[v] ← u
-* 21
-* 22      return dist[], prev[]
