@@ -1,6 +1,10 @@
 # Run time comparison report between JAVA and PYTHON:
 
 As we can see, running time via python implementation is faster then java implementation.
+
+#### Computer info:
+win10, 8-GB (RAM), i5-1135g7 (processor)
+
 ## Performance report by Plotting:
 
 - A1:
